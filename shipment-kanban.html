@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,13 +25,13 @@
     <div class="px-3 pt-3 pb-1 text-uppercase text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 0.08em;">Fleet Monitoring</div>
     <nav class="nav flex-column">
       <a class="nav-link" href="index.html"><i class="bi bi-speedometer2"></i><span>Fleet Telemetry</span></a>
-      <a class="nav-link" href="index.html"><i class="bi bi-geo-alt"></i><span>GPS Live Route</span></a>
+      <a class="nav-link" href="fleet-tracking.html"><i class="bi bi-geo-alt"></i><span>GPS Live Route</span></a>
       <a class="nav-link active" href="shipment-kanban.html"><i class="bi bi-box-seam"></i><span>e-PoD & Dispatch</span></a>
     </nav>
     <div class="px-3 pt-3 pb-1 text-uppercase text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 0.08em;">Public Portal</div>
     <nav class="nav flex-column">
-      <a class="nav-link" href="tracking-portal.html"><i class="bi bi-search"></i><span>Pelacak Resi Publik</span></a>
-	  <a class="nav-link" href="Documentation/index.html"><i class="bi bi-journal-code"></i><span>Dokumentasi</span></a>
+      <a class="nav-link" href="tracking-portal.html"><i class="bi bi-search"></i><span>Public Waybill Tracker</span></a>
+	  <a class="nav-link" href="Documentation/index.html"><i class="bi bi-journal-code"></i><span>Documentation</span></a>
     </nav>
   </aside>
 
@@ -41,8 +41,8 @@
       <button class="btn btn-sm btn-light border d-lg-none" id="sidebarToggle"><i class="bi bi-list fs-5"></i></button>
       <h1 class="h6 fw-bold mb-0">Dispatch & Electronic Proof of Delivery (e-PoD)</h1>
     </div>
-    <button class="btn btn-sm text-white fw-bold px-3" style="background: #0284c7;" onclick="alert('Formulir Dispatch Baru Dibuka.');">
-      <i class="bi bi-plus-lg me-1"></i> Rilis Surat Jalan (AWB)
+    <button class="btn btn-sm text-white fw-bold px-3" style="background: #0284c7;" onclick="alert('New Dispatch Form Opened.');">
+      <i class="bi bi-plus-lg me-1"></i> Release Waybill (AWB)
     </button>
   </header>
 
@@ -50,8 +50,8 @@
   <main class="cold-content">
     <div class="d-flex justify-content-between align-items-center mb-4">
       <div>
-        <h1 class="h4 fw-bold mb-1">Alur Dispatch & Verifikasi Suhu e-PoD</h1>
-        <p class="text-muted small mb-0">Pantau proses pengiriman dari pre-cooling gudang, perjalanan, hingga tanda tangan digital penerima.</p>
+        <h1 class="h4 fw-bold mb-1">Dispatch Flow & e-PoD Temperature Verification</h1>
+        <p class="text-muted small mb-0">Monitor the shipment process from warehouse pre-cooling and the trip through to the recipient's digital signature.</p>
       </div>
     </div>
 
@@ -70,7 +70,7 @@
               <small class="text-muted">Target -20°C</small>
             </div>
             <strong class="d-block mb-1">Vaksin Campak (800 Vial)</strong>
-            <small class="text-muted d-block mb-2">Truk TRK-809 • Gudang Marunda</small>
+            <small class="text-muted d-block mb-2">Truck TRK-809 • Marunda Warehouse</small>
             <span class="temp-badge deep-frozen">-19.5°C (Stabilising)</span>
           </div>
         </div>
@@ -86,10 +86,10 @@
           <div class="p-3 mb-2 rounded border bg-light" style="border-left: 4px solid #0284c7 !important;">
             <div class="d-flex justify-content-between align-items-center mb-1">
               <span class="badge bg-info-subtle text-info">AWB-8872</span>
-              <small class="text-muted">Suhu OK</small>
+              <small class="text-muted">Temperature OK</small>
             </div>
             <strong class="d-block mb-1">Frozen Beef Cut (2.5 Ton)</strong>
-            <small class="text-muted d-block mb-2">Truk TRK-801 • Tol Cipularang</small>
+            <small class="text-muted d-block mb-2">Truck TRK-801 • Tol Cipularang</small>
             <span class="temp-badge deep-frozen">-21.4°C</span>
           </div>
         </div>
@@ -105,10 +105,10 @@
           <div class="p-3 mb-2 rounded border bg-light" style="border-left: 4px solid #f59e0b !important;">
             <div class="d-flex justify-content-between align-items-center mb-1">
               <span class="badge bg-warning-subtle text-warning">AWB-8850</span>
-              <small class="text-warning fw-bold">Pintu Terbuka</small>
+              <small class="text-warning fw-bold">Door Open</small>
             </div>
             <strong class="d-block mb-1">Fresh Salmon Fillet</strong>
-            <small class="text-muted d-block mb-2">Truk TRK-805 • Grand Lucky SCBD</small>
+            <small class="text-muted d-block mb-2">Truck TRK-805 • Grand Lucky SCBD</small>
             <span class="temp-badge warning">+6.1°C</span>
           </div>
         </div>
@@ -127,8 +127,8 @@
               <small class="text-success fw-bold">Signed & Cleared</small>
             </div>
             <strong class="d-block mb-1">Es Krim Haagen Dazs</strong>
-            <small class="text-muted d-block mb-2">Diterima: Bpk. Budi (Pukul 13:10)</small>
-            <span class="temp-badge deep-frozen">Log Suhu Lolos Audit</span>
+            <small class="text-muted d-block mb-2">Received by: Mr. Budi (at 13:10)</small>
+            <span class="temp-badge deep-frozen">Temperature Log Passed Audit</span>
           </div>
         </div>
       </div>
