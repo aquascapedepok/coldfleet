@@ -142,11 +142,11 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="assets/js/main.js"></script>
   <script>
-    // Initialize the map for the tracking page with CARTO Voyager (403-free)
+    // Initialize the map for the tracking page with OpenStreetMap HOT
     const fullMap = L.map('fullscreenFleetMap', { zoomControl: false }).setView([-6.22, 106.85], 11);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
       maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+      attribution: '&copy; OpenStreetMap contributors',
     }).addTo(fullMap);
     L.control.zoom({ position: 'bottomleft' }).addTo(fullMap);
 
