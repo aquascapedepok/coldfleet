@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -34,8 +34,8 @@
 
     <div class="px-3 pt-3 pb-1 text-uppercase text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 0.08em;">Public & Tools</div>
     <nav class="nav flex-column">
-      <a class="nav-link" href="tracking-portal.html"><i class="bi bi-search"></i><span>Pelacak Resi Publik</span></a>
-      <a class="nav-link" href="Documentation/index.html"><i class="bi bi-journal-code"></i><span>Dokumentasi</span></a>
+      <a class="nav-link" href="tracking-portal.html"><i class="bi bi-search"></i><span>Public Waybill Tracker</span></a>
+      <a class="nav-link" href="Documentation/index.html"><i class="bi bi-journal-code"></i><span>Documentation</span></a>
     </nav>
   </aside>
 
@@ -45,7 +45,7 @@
       <button class="btn btn-sm btn-light border d-lg-none" id="sidebarToggle"><i class="bi bi-list fs-5"></i></button>
       <div class="d-flex align-items-center gap-2">
         <span class="badge text-bg-dark border border-secondary px-2 py-1"><i class="bi bi-shield-check text-info me-1"></i> WHO & GDP Cold-Chain Certified</span>
-        <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1"><i class="bi bi-truck me-1"></i> 28 Armada Beroperasi</span>
+        <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1"><i class="bi bi-truck me-1"></i> 28 Fleet Units Operating</span>
       </div>
     </div>
 
@@ -75,10 +75,10 @@
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
       <div>
         <h1 class="h4 fw-bold mb-1">Cold Chain Fleet & Reefer Telemetry</h1>
-        <p class="text-muted small mb-0">Pemantauan suhu muatan farmasi & bahan beku secara langsung dengan sensor IoT multi-zona.</p>
+        <p class="text-muted small mb-0">Live monitoring of pharmaceutical cargo and frozen goods temperatures with multi-zone IoT sensors.</p>
       </div>
       <div class="d-flex gap-2">
-        <a href="tracking-portal.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-box-arrow-up-right me-1"></i> Portal Cek Resi</a>
+        <a href="tracking-portal.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-box-arrow-up-right me-1"></i> Waybill Check Portal</a>
         <button class="btn btn-sm text-white fw-bold shadow-sm" style="background: #0284c7;"><i class="bi bi-arrow-repeat me-1"></i> Sync Sensor Telemetry</button>
       </div>
     </div>
@@ -88,8 +88,8 @@
       <div class="col-12 col-sm-6 col-xl-3">
         <div class="telemetry-card">
           <div class="d-flex justify-content-between align-items-center mb-2">
-            <span class="text-muted small fw-bold">TOTAL TRUK REEFER</span>
-            <span class="badge bg-primary-subtle text-primary"><i class="bi bi-truck"></i> Aktif</span>
+            <span class="text-muted small fw-bold">TOTAL REEFER TRUCKS</span>
+            <span class="badge bg-primary-subtle text-primary"><i class="bi bi-truck"></i> Active</span>
           </div>
           <h3 class="fw-bold mb-1">32 Unit</h3>
           <small class="text-success"><i class="bi bi-check-circle me-1"></i>28 On-Route • 4 Standby Pre-Cooling</small>
@@ -99,33 +99,33 @@
       <div class="col-12 col-sm-6 col-xl-3">
         <div class="telemetry-card">
           <div class="d-flex justify-content-between align-items-center mb-2">
-            <span class="text-muted small fw-bold">RATA-RATA SUHU BEKU</span>
+            <span class="text-muted small fw-bold">AVERAGE FROZEN TEMPERATURE</span>
             <span class="temp-badge deep-frozen">-20.4°C</span>
           </div>
-          <h3 class="fw-bold mb-1">Zona Frozen</h3>
-          <small class="text-muted">Target Standar: -22°C s.d -18°C (OK)</small>
+          <h3 class="fw-bold mb-1">Frozen Zone</h3>
+          <small class="text-muted">Standard Target: -22°C to -18°C (OK)</small>
         </div>
       </div>
 
       <div class="col-12 col-sm-6 col-xl-3">
         <div class="telemetry-card">
           <div class="d-flex justify-content-between align-items-center mb-2">
-            <span class="text-muted small fw-bold">RATA-RATA SUHU DINGIN</span>
+            <span class="text-muted small fw-bold">AVERAGE CHILLED TEMPERATURE</span>
             <span class="temp-badge chilled">+2.9°C</span>
           </div>
-          <h3 class="fw-bold mb-1">Zona Chilled</h3>
-          <small class="text-muted">Target Standar: +2°C s.d +6°C (OK)</small>
+          <h3 class="fw-bold mb-1">Chilled Zone</h3>
+          <small class="text-muted">Standard Target: +2°C to +6°C (OK)</small>
         </div>
       </div>
 
       <div class="col-12 col-sm-6 col-xl-3">
         <div class="telemetry-card">
           <div class="d-flex justify-content-between align-items-center mb-2">
-            <span class="text-muted small fw-bold">PERINGATAN DEVIASI</span>
-            <span class="temp-badge warning">1 Peringatan</span>
+            <span class="text-muted small fw-bold">DEVIATION ALERT</span>
+            <span class="temp-badge warning">1 Alert</span>
           </div>
-          <h3 class="fw-bold mb-1 text-warning">Pintu Terbuka</h3>
-          <small class="text-danger"><i class="bi bi-exclamation-triangle me-1"></i>Truk TRK-805 (Bongkar Muat > 8 mnt)</small>
+          <h3 class="fw-bold mb-1 text-warning">Door Open</h3>
+          <small class="text-danger"><i class="bi bi-exclamation-triangle me-1"></i>Truck TRK-805 (Loading/Unloading &gt; 8 min)</small>
         </div>
       </div>
     </div>
@@ -137,7 +137,7 @@
           <div class="d-flex justify-content-between align-items-center mb-3">
             <div>
               <h5 class="fw-bold mb-0">GPS Live Fleet Position</h5>
-              <small class="text-muted">Peta pergerakan unit armada berpendingin (Leaflet.js OpenStreetMap)</small>
+              <small class="text-muted">Map of refrigerated fleet unit movements (Leaflet.js OpenStreetMap)</small>
             </div>
             <span class="badge text-bg-light border"><i class="bi bi-broadcast text-danger me-1"></i> Live IoT Data</span>
           </div>
@@ -149,8 +149,8 @@
         <div class="telemetry-card h-100">
           <div class="d-flex justify-content-between align-items-center mb-3">
             <div>
-              <h5 class="fw-bold mb-0">Stabilitas Suhu Kargo (Shift Ini)</h5>
-              <small class="text-muted">Log sensor temperatur kabin multi-zona</small>
+              <h5 class="fw-bold mb-0">Cargo Temperature Stability (This Shift)</h5>
+              <small class="text-muted">Multi-zone cabin temperature sensor log</small>
             </div>
           </div>
           <div id="tempStabilityChart" style="min-height: 290px;"></div>
@@ -162,22 +162,22 @@
     <div class="telemetry-card">
       <div class="d-flex justify-content-between align-items-center mb-3">
         <div>
-          <h5 class="fw-bold mb-0">Monitoring Armada Kritis & Log Kompresor</h5>
-          <small class="text-muted">Status mesin pendingin reefer unit, bahan bakar genset, dan suhu kargo</small>
+          <h5 class="fw-bold mb-0">Critical Fleet Monitoring & Compressor Log</h5>
+          <small class="text-muted">Reefer unit cooling engine status, genset fuel, and cargo temperature</small>
         </div>
       </div>
       <div class="table-responsive">
         <table class="table table-hover align-middle mb-0">
           <thead class="table-light text-secondary" style="font-size: 0.75rem;">
             <tr>
-              <th>ID ARMADA</th>
-              <th>JENIS MUATAN</th>
+              <th>FLEET ID</th>
+              <th>CARGO TYPE</th>
               <th>DRIVER</th>
-              <th>SUHU KABIN</th>
-              <th>MESIN REEFER</th>
-              <th>BBM GENSET</th>
-              <th>STATUS PINTU</th>
-              <th class="text-end">AKSI</th>
+              <th>CABIN TEMPERATURE</th>
+              <th>REEFER ENGINE</th>
+              <th>GENSET FUEL</th>
+              <th>DOOR STATUS</th>
+              <th class="text-end">ACTIONS</th>
             </tr>
           </thead>
           <tbody>
@@ -188,8 +188,8 @@
               <td><span class="temp-badge deep-frozen">-21.4°C</span></td>
               <td>Thermo King V-500 <small class="text-success">(Running)</small></td>
               <td>84%</td>
-              <td><span class="badge bg-success-subtle text-success"><i class="bi bi-door-closed me-1"></i>Terkunci</span></td>
-              <td class="text-end"><button class="btn btn-sm btn-light border"><i class="bi bi-eye"></i> Telemetri</button></td>
+              <td><span class="badge bg-success-subtle text-success"><i class="bi bi-door-closed me-1"></i>Locked</span></td>
+              <td class="text-end"><button class="btn btn-sm btn-light border"><i class="bi bi-eye"></i> Telemetry</button></td>
             </tr>
             <tr>
               <td><strong class="text-dark">TRK-802</strong><br><small class="text-muted">Hino Dutro 130</small></td>
@@ -198,8 +198,8 @@
               <td><span class="temp-badge chilled">+2.8°C</span></td>
               <td>Carrier Transicold <small class="text-success">(Running)</small></td>
               <td>76%</td>
-              <td><span class="badge bg-success-subtle text-success"><i class="bi bi-door-closed me-1"></i>Terkunci</span></td>
-              <td class="text-end"><button class="btn btn-sm btn-light border"><i class="bi bi-eye"></i> Telemetri</button></td>
+              <td><span class="badge bg-success-subtle text-success"><i class="bi bi-door-closed me-1"></i>Locked</span></td>
+              <td class="text-end"><button class="btn btn-sm btn-light border"><i class="bi bi-eye"></i> Telemetry</button></td>
             </tr>
             <tr>
               <td><strong class="text-dark">TRK-805</strong><br><small class="text-muted">Mitsubishi Canter</small></td>
@@ -208,8 +208,8 @@
               <td><span class="temp-badge warning">+6.1°C</span></td>
               <td>Mitsu Reefer Unit <small class="text-warning">(Defrost)</small></td>
               <td>52%</td>
-              <td><span class="badge bg-danger-subtle text-danger"><i class="bi bi-door-open me-1"></i>Terbuka 8 mnt</span></td>
-              <td class="text-end"><button class="btn btn-sm btn-danger"><i class="bi bi-telephone"></i> Panggil</button></td>
+              <td><span class="badge bg-danger-subtle text-danger"><i class="bi bi-door-open me-1"></i>Open 8 min</span></td>
+              <td class="text-end"><button class="btn btn-sm btn-danger"><i class="bi bi-telephone"></i> Call</button></td>
             </tr>
           </tbody>
         </table>
