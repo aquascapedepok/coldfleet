@@ -32,20 +32,11 @@ document.addEventListener('DOMContentLoaded', () => {
 	  maxZoom: 19
 	}).addTo(map);
 
-    // Reefer Truck Marker
-    const trucks = [
-      { id: 'TRK-801', name: 'Thermo King V-500 (Vaksin Bio Farma)', lat: -6.2088, lng: 106.8456, temp: '-21.4°C', status: 'Reefer Optimal' },
-      { id: 'TRK-802', name: 'Carrier Transicold (Dairy & Meat)', lat: -6.2412, lng: 106.8123, temp: '+2.8°C', status: 'Reefer Optimal' },
-      { id: 'TRK-805', name: 'Mitsu Diesel Reefer (Fresh Salmon)', lat: -6.1754, lng: 106.8272, temp: '+6.1°C', status: 'Door Open' }
-    ];
-    trucks.forEach(t => {
-      const marker = L.marker([t.lat, t.lng]).addTo(map);
-      marker.bindPopup(`<b>${t.id}</b><br>${t.name}<br><b>Cargo Temperature:</b> <span style="color:#0284c7;font-weight:bold;">${t.temp}</span><br>Status: ${t.status}`);
-    });
-
-    // Road-following route for TRK-801 (Marunda → JORR → BSD), drawn as a
-    // static polyline that follows the toll-road corridor instead of a
-    // straight diagonal across the city blocks.
+    // Road-following route for TRK-801: Marunda → Cakung–Cilincing → JORR
+    // southbound → Pondok Indah → Jakarta–Serpong toll → BSD. Same corridor
+    // as fleet-tracking.html and tracking-portal.html, so the dashboard map
+    // shows the travelled (solid) and remaining (dashed) route instead of
+    // bare unit markers.
     const routePoints = [
       [-6.1095, 106.9433], [-6.1240, 106.9390], [-6.1430, 106.9340],
       [-6.1620, 106.9290], [-6.1790, 106.9210], [-6.1930, 106.9080],
@@ -55,9 +46,24 @@ document.addEventListener('DOMContentLoaded', () => {
       [-6.2900, 106.7640], [-6.2880, 106.7380], [-6.2890, 106.7120],
       [-6.2920, 106.6880], [-6.2960, 106.6650]
     ];
-    L.polyline(routePoints, { color: '#0284c7', weight: 4, opacity: 0.85 }).addTo(map);
+    const truckIndex = 11; // TRK-801 currently on the JORR south segment
+    L.polyline(routePoints.slice(0, truckIndex + 1), { color: '#0284c7', weight: 5 }).addTo(map);
+    L.polyline(routePoints.slice(truckIndex), { color: '#0284c7', weight: 5, dashArray: '8 8', opacity: 0.65 }).addTo(map);
     L.marker(routePoints[0]).addTo(map).bindPopup('<b>Marunda Warehouse</b><br>Departure hub');
-    L.marker(routePoints[routePoints.length - 1]).addTo(map).bindPopup('<b>BSD Retail</b><br>Destination');
+    L.marker(routePoints[routePoints.length - 1]).addTo(map).bindPopup('<b>BSD Retail</b><br>Destination — ETA 16:30 WIB');
+    map.fitBounds(L.latLngBounds(routePoints), { padding: [30, 30] });
+
+    // Reefer Truck Markers — TRK-801 sits on the route at its current
+    // position; the other units keep their city positions.
+    const trucks = [
+      { id: 'TRK-801', name: 'Thermo King V-500 (Vaksin Bio Farma)', lat: routePoints[truckIndex][0], lng: routePoints[truckIndex][1], temp: '-21.4°C', status: 'Reefer Optimal — JORR South, 62 km/h' },
+      { id: 'TRK-802', name: 'Carrier Transicold (Dairy & Meat)', lat: -6.2412, lng: 106.8123, temp: '+2.8°C', status: 'Reefer Optimal' },
+      { id: 'TRK-805', name: 'Mitsu Diesel Reefer (Fresh Salmon)', lat: -6.1754, lng: 106.8272, temp: '+6.1°C', status: 'Door Open' }
+    ];
+    trucks.forEach(t => {
+      const marker = L.marker([t.lat, t.lng]).addTo(map);
+      marker.bindPopup(`<b>${t.id}</b><br>${t.name}<br><b>Cargo Temperature:</b> <span style="color:#0284c7;font-weight:bold;">${t.temp}</span><br>Status: ${t.status}`);
+    });
   }
 
   // Kanban badge sync: badge text always equals the number of cards shown.
@@ -69,11 +75,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // 2. ApexCharts: Temperature Stability Multi-Zone
   const chartEl = document.querySelector("#tempStabilityChart");
   if (chartEl && typeof ApexCharts !== 'undefined') {
-    // Realistic sensor traces: smooth compressor cycles with ±0.5–1.5°C
-    // swings instead of near-flat lines. Each zone gets its own axis so the
-    // fluctuation stays visible and honestly scaled.
-    const frozenData = [-20.6, -21.2, -20.3, -19.6, -20.8, -21.4, -20.9, -19.9, -20.7, -21.1, -20.2, -20.5];
-    const chilledData = [2.6, 3.4, 2.9, 3.8, 3.1, 2.4, 3.0, 3.6, 2.8, 3.3, 2.7, 3.0];
+    // Realistic sensor traces: clear compressor-cycle undulation instead of
+    // near-flat lines. Frozen zone swings ±1–2°C around −20.4°C and the
+    // chilled zone ±0.8–1.5°C around +2.9°C, always inside the displayed
+    // standard targets (−22…−18°C and +2…+6°C). Each zone gets its own
+    // axis so the fluctuation stays visible and honestly scaled.
+    const frozenData = [-20.4, -21.8, -19.7, -21.5, -18.9, -21.9, -20.1, -21.9, -19.3, -21.2, -18.7, -20.6];
+    const chilledData = [2.9, 4.3, 2.3, 4.4, 2.5, 4.0, 2.1, 4.2, 2.7, 4.4, 2.4, 3.5];
     const tempChart = new ApexCharts(chartEl, {
       series: [
         { name: 'Zone 1: Frozen Compartment (-20°C Target)', data: frozenData },
@@ -105,14 +113,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     tempChart.render();
 
-    // Gentle live drift so the trace behaves like a real sensor feed.
+    // Live drift so the trace behaves like a real sensor feed: wider steps
+    // keep the undulation visible, clamped inside the displayed standard
+    // targets (−22…−18°C frozen, +2…+6°C chilled).
     setInterval(() => {
-      const drift = (last, base, spread) => {
-        const next = last + (Math.random() - 0.5) * 0.8 + (base - last) * 0.15;
-        return Math.round(Math.max(base - spread, Math.min(base + spread, next)) * 10) / 10;
+      const drift = (last, base, step, min, max) => {
+        const next = last + (Math.random() - 0.5) * step + (base - last) * 0.12;
+        return Math.round(Math.max(min, Math.min(max, next)) * 10) / 10;
       };
-      frozenData.push(drift(frozenData[frozenData.length - 1], -20.5, 1.2)); frozenData.shift();
-      chilledData.push(drift(chilledData[chilledData.length - 1], 3.0, 1.0)); chilledData.shift();
+      frozenData.push(drift(frozenData[frozenData.length - 1], -20.4, 1.8, -21.9, -18.6)); frozenData.shift();
+      chilledData.push(drift(chilledData[chilledData.length - 1], 2.9, 1.4, 2.1, 4.5)); chilledData.shift();
       tempChart.updateSeries([
         { name: 'Zone 1: Frozen Compartment (-20°C Target)', data: frozenData },
         { name: 'Zone 2: Chilled Compartment (+3°C Target)', data: chilledData }
