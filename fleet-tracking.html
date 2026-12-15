@@ -13,11 +13,12 @@
   <link rel="stylesheet" href="assets/css/app.css">
   <style>
     .tracking-map-wrapper {
-      height: calc(100vh - 180px);
+      /* Full-bleed: bleed past the content padding so the map touches the
+         edges instead of floating inside grey margins. */
+      margin: 0 -1.5rem -1.5rem;
+      height: calc(100vh - 196px);
       min-height: 520px;
-      border-radius: 12px;
       overflow: hidden;
-      border: 1px solid #e2e8f0;
       position: relative;
     }
     #fullscreenFleetMap {
@@ -150,24 +151,49 @@
     }).addTo(fullMap);
     L.control.zoom({ position: 'bottomleft' }).addTo(fullMap);
 
-    // Example Fleet Route Polyline
+    // Road-following route: Marunda → Cakung–Cilincing → Jakarta Outer Ring
+    // Road (JORR) southbound → Pondok Indah → Jakarta–Serpong toll → BSD.
+    // Waypoints trace the toll-road corridor so the line follows real roads
+    // instead of cutting diagonally across city blocks.
     const routePoints = [
       [-6.1095, 106.9433], // Marunda Warehouse
-      [-6.1754, 106.8272], // Tol Lingkar Luar
-      [-6.2088, 106.8456], // Simpang Semanggi
-      [-6.2889, 106.7198]  // BSD Retail
+      [-6.1240, 106.9390], // Jl. Marunda Raya
+      [-6.1430, 106.9340], // Cakung–Cilincing toll entry
+      [-6.1620, 106.9290],
+      [-6.1790, 106.9210], // JORR Cakung interchange
+      [-6.1930, 106.9080],
+      [-6.2070, 106.8930], // JORR Cipinang
+      [-6.2220, 106.8810],
+      [-6.2380, 106.8760], // TMII / Kampung Rambutan corridor
+      [-6.2560, 106.8730],
+      [-6.2730, 106.8640], // JORR south segment
+      [-6.2880, 106.8500],
+      [-6.2960, 106.8320], // Pondok Indah interchange
+      [-6.2980, 106.8100],
+      [-6.2940, 106.7880], // Ulujami
+      [-6.2900, 106.7640], // Jakarta–Serpong toll
+      [-6.2880, 106.7380],
+      [-6.2890, 106.7120], // Pondok Aren
+      [-6.2920, 106.6880],
+      [-6.2960, 106.6650]  // BSD Retail
     ];
-    L.polyline(routePoints, { color: '#0284c7', weight: 5 }).addTo(fullMap);
+    const truckIndex = 11; // TRK-801 currently on the JORR south segment
+    // Travelled portion (solid) and remaining route (dashed)
+    L.polyline(routePoints.slice(0, truckIndex + 1), { color: '#0284c7', weight: 5 }).addTo(fullMap);
+    L.polyline(routePoints.slice(truckIndex), { color: '#0284c7', weight: 5, dashArray: '8 8', opacity: 0.65 }).addTo(fullMap);
+    L.marker(routePoints[0]).addTo(fullMap).bindPopup('<b>Marunda Warehouse</b><br>Departure hub');
+    L.marker(routePoints[routePoints.length - 1]).addTo(fullMap).bindPopup('<b>BSD Retail</b><br>Destination — ETA 16:30 WIB');
+    fullMap.fitBounds(L.latLngBounds(routePoints), { padding: [40, 40] });
 
-    // Truck Marker
+    // Truck Marker (positioned on the route, JORR south segment)
     const truckIcon = L.divIcon({
       html: '<div style="background:#0ea5e9; color:white; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:2px solid white; box-shadow:0 2px 6px rgba(0,0,0,0.3);">🚚</div>',
       className: '',
       iconSize: [32, 32]
     });
-    L.marker([-6.2088, 106.8456], { icon: truckIcon })
+    L.marker(routePoints[truckIndex], { icon: truckIcon })
       .addTo(fullMap)
-      .bindPopup('<b>TRK-801</b><br>Cargo Temperature: -21.4°C (Stable)<br>Driver: Surya Atmaja')
+      .bindPopup('<b>TRK-801</b><br>Cargo Temperature: -21.4°C (Stable)<br>Driver: Surya Atmaja<br>Position: JORR South, 62 km/h')
       .openPopup();
   </script>
 </body>
