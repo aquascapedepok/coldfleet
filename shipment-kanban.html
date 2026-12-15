@@ -59,12 +59,12 @@
     <div class="row g-3">
       <!-- Col 1 -->
       <div class="col-12 col-md-6 col-xl-3">
-        <div class="p-3 bg-white rounded border h-100">
+        <div class="p-3 bg-white rounded border h-100" data-kanban-col>
           <div class="d-flex justify-content-between align-items-center mb-3">
             <span class="fw-bold small text-secondary">1. PRE-COOLING BOX</span>
-            <span class="badge bg-secondary">2</span>
+            <span class="badge bg-secondary js-card-count">2</span>
           </div>
-          <div class="p-3 mb-2 rounded border bg-light">
+          <div class="p-3 mb-2 rounded border bg-light shipment-card">
             <div class="d-flex justify-content-between align-items-center mb-1">
               <span class="badge bg-primary-subtle text-primary">AWB-8901</span>
               <small class="text-muted">Target -20°C</small>
@@ -73,36 +73,63 @@
             <small class="text-muted d-block mb-2">Truck TRK-809 • Marunda Warehouse</small>
             <span class="temp-badge deep-frozen">-19.5°C (Stabilising)</span>
           </div>
+          <div class="p-3 mb-2 rounded border bg-light shipment-card">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="badge bg-primary-subtle text-primary">AWB-8907</span>
+              <small class="text-muted">Target +4°C</small>
+            </div>
+            <strong class="d-block mb-1">Insulin Glargine (1,200 Pen)</strong>
+            <small class="text-muted d-block mb-2">Truck TRK-810 • Marunda Warehouse</small>
+            <span class="temp-badge chilled">+4.6°C (Stabilising)</span>
+          </div>
         </div>
       </div>
 
       <!-- Col 2 -->
       <div class="col-12 col-md-6 col-xl-3">
-        <div class="p-3 bg-white rounded border h-100">
+        <div class="p-3 bg-white rounded border h-100" data-kanban-col>
           <div class="d-flex justify-content-between align-items-center mb-3">
             <span class="fw-bold small text-primary">2. IN-TRANSIT (ON-ROUTE)</span>
-            <span class="badge bg-primary">1</span>
+            <span class="badge bg-primary js-card-count">3</span>
           </div>
-          <div class="p-3 mb-2 rounded border bg-light" style="border-left: 4px solid #0284c7 !important;">
+          <div class="p-3 mb-2 rounded border bg-light shipment-card" style="border-left: 4px solid #0284c7 !important;">
             <div class="d-flex justify-content-between align-items-center mb-1">
               <span class="badge bg-info-subtle text-info">AWB-8872</span>
               <small class="text-muted">Temperature OK</small>
             </div>
             <strong class="d-block mb-1">Frozen Beef Cut (2.5 Ton)</strong>
-            <small class="text-muted d-block mb-2">Truck TRK-801 • Tol Cipularang</small>
+            <small class="text-muted d-block mb-2">Truck TRK-801 • JORR South → BSD</small>
             <span class="temp-badge deep-frozen">-21.4°C</span>
+          </div>
+          <div class="p-3 mb-2 rounded border bg-light shipment-card" style="border-left: 4px solid #0284c7 !important;">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="badge bg-info-subtle text-info">AWB-8875</span>
+              <small class="text-muted">Temperature OK</small>
+            </div>
+            <strong class="d-block mb-1">Susu UHT & Keju (900 Karton)</strong>
+            <small class="text-muted d-block mb-2">Truck TRK-802 • Tol Jagorawi</small>
+            <span class="temp-badge chilled">+2.8°C</span>
+          </div>
+          <div class="p-3 mb-2 rounded border bg-light shipment-card" style="border-left: 4px solid #0284c7 !important;">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="badge bg-info-subtle text-info">AWB-8868</span>
+              <small class="text-muted">Temperature OK</small>
+            </div>
+            <strong class="d-block mb-1">Ayam Beku Utuh (1.8 Ton)</strong>
+            <small class="text-muted d-block mb-2">Truck TRK-803 • Tol Cipularang</small>
+            <span class="temp-badge deep-frozen">-19.8°C</span>
           </div>
         </div>
       </div>
 
       <!-- Col 3 -->
       <div class="col-12 col-md-6 col-xl-3">
-        <div class="p-3 bg-white rounded border h-100">
+        <div class="p-3 bg-white rounded border h-100" data-kanban-col>
           <div class="d-flex justify-content-between align-items-center mb-3">
             <span class="fw-bold small text-warning">3. UNLOADING AT STORE</span>
-            <span class="badge bg-warning text-dark">1</span>
+            <span class="badge bg-warning text-dark js-card-count">2</span>
           </div>
-          <div class="p-3 mb-2 rounded border bg-light" style="border-left: 4px solid #f59e0b !important;">
+          <div class="p-3 mb-2 rounded border bg-light shipment-card" style="border-left: 4px solid #f59e0b !important;">
             <div class="d-flex justify-content-between align-items-center mb-1">
               <span class="badge bg-warning-subtle text-warning">AWB-8850</span>
               <small class="text-warning fw-bold">Door Open</small>
@@ -111,17 +138,26 @@
             <small class="text-muted d-block mb-2">Truck TRK-805 • Grand Lucky SCBD</small>
             <span class="temp-badge warning">+6.1°C</span>
           </div>
+          <div class="p-3 mb-2 rounded border bg-light shipment-card" style="border-left: 4px solid #f59e0b !important;">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="badge bg-warning-subtle text-warning">AWB-8846</span>
+              <small class="text-muted">Unloading 40%</small>
+            </div>
+            <strong class="d-block mb-1">Sayuran Hidroponik (320 Box)</strong>
+            <small class="text-muted d-block mb-2">Truck TRK-806 • Farmers Market Bintaro</small>
+            <span class="temp-badge chilled">+4.2°C</span>
+          </div>
         </div>
       </div>
 
       <!-- Col 4 -->
       <div class="col-12 col-md-6 col-xl-3">
-        <div class="p-3 bg-white rounded border h-100">
+        <div class="p-3 bg-white rounded border h-100" data-kanban-col>
           <div class="d-flex justify-content-between align-items-center mb-3">
             <span class="fw-bold small text-success">4. e-PoD COMPLETED</span>
-            <span class="badge bg-success">1</span>
+            <span class="badge bg-success js-card-count">3</span>
           </div>
-          <div class="p-3 mb-2 rounded border bg-light" style="border-left: 4px solid #10b981 !important;">
+          <div class="p-3 mb-2 rounded border bg-light shipment-card" style="border-left: 4px solid #10b981 !important;">
             <div class="d-flex justify-content-between align-items-center mb-1">
               <span class="badge bg-success-subtle text-success">AWB-8819</span>
               <small class="text-success fw-bold">Signed & Cleared</small>
@@ -130,6 +166,54 @@
             <small class="text-muted d-block mb-2">Received by: Mr. Budi (at 13:10)</small>
             <span class="temp-badge deep-frozen">Temperature Log Passed Audit</span>
           </div>
+          <div class="p-3 mb-2 rounded border bg-light shipment-card" style="border-left: 4px solid #10b981 !important;">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="badge bg-success-subtle text-success">AWB-8827</span>
+              <small class="text-success fw-bold">Signed & Cleared</small>
+            </div>
+            <strong class="d-block mb-1">Keju Mozzarella (450 Kg)</strong>
+            <small class="text-muted d-block mb-2">Received by: Ms. Rina (at 11:42)</small>
+            <span class="temp-badge chilled">+3.1°C at Handover</span>
+          </div>
+          <div class="p-3 mb-2 rounded border bg-light shipment-card" style="border-left: 4px solid #10b981 !important;">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="badge bg-success-subtle text-success">AWB-8812</span>
+              <small class="text-success fw-bold">Signed & Cleared</small>
+            </div>
+            <strong class="d-block mb-1">Yogurt Drink (1,000 Botol)</strong>
+            <small class="text-muted d-block mb-2">Received by: Mr. Dedi (at 10:15)</small>
+            <span class="temp-badge chilled">+2.9°C at Handover</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shift summary -->
+    <div class="row g-3 mt-1">
+      <div class="col-12 col-xl-8">
+        <div class="telemetry-card h-100">
+          <h5 class="fw-bold mb-3">Temperature Excursion Log (This Shift)</h5>
+          <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+              <thead class="table-light text-secondary" style="font-size: 0.72rem;">
+                <tr><th>TIME</th><th>AWB</th><th>EVENT</th><th>PEAK TEMP</th><th>STATUS</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>14:22</td><td>AWB-8850</td><td>Door open &gt; 8 min during unloading</td><td>+6.1°C</td><td><span class="badge bg-warning-subtle text-warning">Monitoring</span></td></tr>
+                <tr><td>12:05</td><td>AWB-8868</td><td>Defrost cycle completed</td><td>-18.9°C</td><td><span class="badge bg-success-subtle text-success">Recovered</span></td></tr>
+                <tr><td>09:47</td><td>AWB-8872</td><td>Brief door sensor check at toll gate</td><td>-20.6°C</td><td><span class="badge bg-success-subtle text-success">Recovered</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-xl-4">
+        <div class="telemetry-card h-100">
+          <h5 class="fw-bold mb-3">Dispatch Summary</h5>
+          <div class="d-flex justify-content-between py-2 border-bottom"><span class="text-muted small">Waybills today</span><strong>10</strong></div>
+          <div class="d-flex justify-content-between py-2 border-bottom"><span class="text-muted small">e-PoD completed</span><strong>3</strong></div>
+          <div class="d-flex justify-content-between py-2 border-bottom"><span class="text-muted small">On-time arrivals</span><strong>100%</strong></div>
+          <div class="d-flex justify-content-between py-2"><span class="text-muted small">Open excursions</span><strong class="text-warning">1</strong></div>
         </div>
       </div>
     </div>
